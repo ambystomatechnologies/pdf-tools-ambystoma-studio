@@ -2,3 +2,9 @@
 __pycache__/
 *.py[cod]
 *$py.class
+
+# Local build source & scratch files (never publish)
+*craft-main/
+server.py
+test_documento.pdf
+

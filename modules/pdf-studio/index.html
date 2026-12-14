@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: data:; connect-src 'self' blob: data:; img-src 'self' blob: data:; font-src 'self' data:; worker-src 'self' blob:; frame-src 'self' blob:;"
+    />
+    <title>PDF Tools Ambystoma Studio</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #090d16;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+      canvas#studio-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        outline: none;
+      }
+      #studio-boot {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 24px;
+        text-align: center;
+        color: #f8fafc;
+        background:
+          radial-gradient(circle at 50% 42%, rgba(99, 102, 241, 0.14), transparent 56%),
+          #090d16;
+        transition: opacity 200ms ease;
+      }
+      #studio-boot.hidden {
+        opacity: 0;
+        pointer-events: none;
+        display: none;
+      }
+      .boot-spinner {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 3px solid rgba(99, 102, 241, 0.22);
+        border-top-color: #6366f1;
+        border-right-color: #06b6d4;
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .boot-title {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .boot-sub {
+        margin: 0;
+        font-size: 12.5px;
+        color: #94a3b8;
+        font-variant-numeric: tabular-nums;
+      }
+      .boot-bar {
+        width: 240px;
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+      .boot-fill {
+        height: 100%;
+        width: 6%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4);
+        transition: width 120ms ease-out;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="studio-boot" role="status" aria-live="polite">
+      <div class="boot-spinner"></div>
+      <p class="boot-title" id="boot-title">PDF Tools Studio</p>
+      <p class="boot-sub" id="boot-sub">Loading engine…</p>
+      <div class="boot-bar"><div class="boot-fill" id="boot-fill"></div></div>
+    </div>
+    <canvas id="studio-canvas"></canvas>
+
+    <script type="module">
+      import init, * as bindings from './studio-engine.js';
+
+      const params = new URLSearchParams(window.location.search);
+      const isEs = (params.get('lang') || 'es').toLowerCase().startsWith('es');
+      const bootEl = document.getElementById('studio-boot');
+      const subEl = document.getElementById('boot-sub');
+      const fillEl = document.getElementById('boot-fill');
+
+      function setStatus(pct, msg) {
+        if (fillEl) fillEl.style.width = `${Math.max(4, Math.min(100, pct))}%`;
+        if (subEl) subEl.textContent = msg;
+      }
+
+      async function fetchPart(url, onChunk) {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status} (${url})`);
+        if (!res.body) {
+          const buf = new Uint8Array(await res.arrayBuffer());
+          onChunk(buf.byteLength);
+          return buf;
+        }
+        const reader = res.body.getReader();
+        const chunks = [];
+        let received = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          received += value.byteLength;
+          onChunk(value.byteLength);
+        }
+        const out = new Uint8Array(received);
+        let offset = 0;
+        for (const c of chunks) {
+          out.set(c, offset);
+          offset += c.byteLength;
+        }
+        return out;
+      }
+
+      async function boot() {
+        try {
+          setStatus(5, isEs ? 'Preparando motor local…' : 'Preparing local engine…');
+          const manifestRes = await fetch('./parts.json');
+          if (!manifestRes.ok) throw new Error(`HTTP ${manifestRes.status}`);
+          const manifest = await manifestRes.json();
+          const parts = manifest.parts || [];
+          const totalBytes = manifest.totalBytes || 1;
+          let loadedBytes = 0;
+
+          const buffers = await Promise.all(
+            parts.map((p) =>
+              fetchPart(`./${p}`, (delta) => {
+                loadedBytes += delta;
+                const pct = Math.round((loadedBytes / totalBytes) * 90);
+                setStatus(
+                  pct,
+                  isEs
+                    ? `Cargando motor WebAssembly… ${Math.min(99, pct)}%`
+                    : `Loading WebAssembly engine… ${Math.min(99, pct)}%`
+                );
+              })
+            )
+          );
+
+          const fullSize = buffers.reduce((acc, b) => acc + b.byteLength, 0);
+          const wasmBytes = new Uint8Array(fullSize);
+          let cursor = 0;
+          for (const b of buffers) {
+            wasmBytes.set(b, cursor);
+            cursor += b.byteLength;
+          }
+
+          setStatus(95, isEs ? 'Inicializando interfaz…' : 'Initializing workspace…');
+          const wasm = await init({ module_or_path: wasmBytes });
+          window.wasmBindings = bindings;
+          setStatus(100, isEs ? 'Listo' : 'Ready');
+          if (bootEl) bootEl.classList.add('hidden');
+          dispatchEvent(new CustomEvent('StudioEngineStarted', { detail: { wasm } }));
+        } catch (err) {
+          console.error('PDF Studio init error:', err);
+          setStatus(100, (isEs ? 'Error al iniciar: ' : 'Startup error: ') + (err?.message || err));
+          if (window.parent && window.parent !== window) {
+            try {
+              window.parent.postMessage(
+                { type: 'studio:failed', error: String(err?.message || err) },
+                window.location.origin
+              );
+            } catch {}
+          }
+        }
+      }
+
+      boot();
+    </script>
+  </body>
+</html>

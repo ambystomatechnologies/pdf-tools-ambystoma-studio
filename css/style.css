@@ -497,8 +497,8 @@ body {
 /* Selector de Pestañas (Tabs) */
 .tabs-header {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.65rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.55rem;
   margin-bottom: 1.25rem;
   background: var(--bg-surface);
   padding: 0.35rem;
@@ -510,14 +510,14 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.75rem 0.85rem;
+  gap: 0.45rem;
+  padding: 0.72rem 0.65rem;
   background: transparent;
   border: none;
   border-radius: var(--radius-sm);
   color: var(--text-muted);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -1788,7 +1788,7 @@ body {
     font-size: 0.78rem;
   }
 
-  /* Los 3 botones principales responsivos en móviles: 2 arriba y el 3ro abajo abarcando todo el ancho */
+  /* Los 4 botones principales responsivos en móviles: cuadrícula equilibrada 2x2 */
   .tabs-header {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1802,8 +1802,8 @@ body {
   .tab-button {
     width: 100%;
     min-height: 48px;
-    padding: 0.55rem 0.35rem;
-    font-size: 0.82rem;
+    padding: 0.55rem 0.4rem;
+    font-size: 0.8rem;
     font-weight: 600;
     justify-content: center;
     gap: 0.35rem;
@@ -1820,16 +1820,6 @@ body {
     width: 18px;
     height: 18px;
     flex-shrink: 0;
-  }
-
-  /* El tercer botón se coloca debajo de los dos primeros abarcando todo el ancho */
-  .tab-button:nth-child(3),
-  .tab-button.tab-button-full {
-    grid-column: 1 / -1;
-    font-size: 0.88rem;
-    padding: 0.65rem 0.85rem;
-    min-height: 44px;
-    gap: 0.5rem;
   }
 
   .nav-center-logo {
@@ -2488,4 +2478,231 @@ body {
 .donate-modal-card .donate-crypto-warning { border: 1px solid rgba(220, 38, 38, 0.7) !important; background: rgba(45, 10, 10, 0.65) !important; color: #fb923c !important; padding: 0.75rem 0.95rem !important; border-radius: 6px !important; font-size: 0.81rem !important; line-height: 1.48 !important; }
 .donate-modal-card .donate-crypto-warning strong { color: #f87171 !important; }
 .donate-modal-card .modal-outro { background: rgba(255, 255, 255, 0.03) !important; border: 1px solid rgba(255, 255, 255, 0.06) !important; border-radius: 0.75rem !important; padding: 0.85rem 1.15rem !important; color: #94a3b8 !important; font-size: 0.86rem !important; margin: 0 !important; }
+
+/* ==========================================================================
+   TAB 4: EDITOR PDF Y SUITE DE HERRAMIENTAS (PDF STUDIO)
+   ========================================================================== */
+.main-layout.studio-wide {
+  grid-template-columns: 1fr;
+  max-width: 1480px;
+}
+
+.main-layout.studio-wide .sidebar-column {
+  display: none;
+}
+
+.studio-panel-card {
+  padding: 0.9rem !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.studio-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.studio-topbar-left,
+.studio-topbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.studio-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-full);
+  background: rgba(99, 102, 241, 0.14);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: #c7d2fe;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.studio-badge-pill svg {
+  width: 15px;
+  height: 15px;
+  color: #818cf8;
+}
+
+.studio-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.78rem !important;
+  font-size: 0.8rem !important;
+}
+
+.studio-action-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.studio-tools-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  padding: 0.55rem;
+  background: rgba(9, 13, 22, 0.55);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.studio-tools-strip.collapsed {
+  display: none;
+}
+
+.studio-tool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.38rem 0.72rem;
+  border-radius: 9999px;
+  background: rgba(21, 31, 50, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.studio-tool-chip:hover {
+  color: var(--text-white);
+  background: rgba(99, 102, 241, 0.18);
+  border-color: rgba(99, 102, 241, 0.48);
+  transform: translateY(-1px);
+}
+
+.studio-tool-chip.active {
+  color: var(--text-white);
+  background: var(--primary-gradient);
+  border-color: transparent;
+  box-shadow: 0 0 14px rgba(99, 102, 241, 0.35);
+}
+
+.studio-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.studio-tool-chip.active .studio-chip-dot {
+  background: #ffffff !important;
+}
+
+.studio-frame-shell {
+  position: relative;
+  width: 100%;
+  height: min(82vh, 860px);
+  min-height: 600px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  background: #090d16;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), var(--shadow-md);
+}
+
+.studio-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  background: #090d16;
+}
+
+.studio-loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(99, 102, 241, 0.14), transparent 55%),
+    #090d16;
+  color: var(--text-main);
+  transition: opacity 0.25s ease;
+}
+
+.studio-loading-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+  display: none;
+}
+
+.studio-loading-overlay h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.studio-loading-overlay p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  max-width: 420px;
+  margin: 0;
+}
+
+/* Modo Expandido / Pantalla Completa del Editor */
+body.studio-fullscreen {
+  overflow: hidden;
+}
+
+body.studio-fullscreen .studio-panel-card {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  border-radius: 0 !important;
+  border: none !important;
+  background: #090d16 !important;
+  padding: 0.65rem 0.85rem !important;
+  height: 100vh;
+  width: 100vw;
+  box-sizing: border-box;
+}
+
+body.studio-fullscreen .studio-frame-shell {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 1024px) {
+  .tabs-header {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .studio-frame-shell {
+    height: 75vh;
+    min-height: 480px;
+  }
+  .studio-badge-pill {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 

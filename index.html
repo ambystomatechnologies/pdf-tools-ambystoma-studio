@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="pageTitle">PDF Tools Ambystoma Studio · Merge and Cut PDF Online Free · 100% Free</title>
-  <meta name="description" content="Merge multiple PDF files, cut and extract pages or create PDF from images free online. 100% free tool, no limits, no registration and completely private by Ambystoma Technologies.">
+  <title data-i18n="pageTitle">PDF Tools Ambystoma Studio · Merge, Cut, Create &amp; Edit PDF Online Free</title>
+  <meta name="description" content="Merge, cut, create from images, edit text, annotate, fill &amp; sign, protect, redact, compress and convert PDFs 100% free and privately in your browser by Ambystoma Technologies.">
   <meta name="keywords" content="merge pdf free, combine pdf, cut pdf free, split pdf free, pdf tools free online, ambystoma technologies, pdf image converter">
   <meta name="author" content="Ambystoma Technologies">
   <meta name="theme-color" content="#090d16">
@@ -40,7 +40,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Estilos Principales -->
-  <link rel="stylesheet" href="css/style.css?v=20261214_01">
+  <link rel="stylesheet" href="css/style.css?v=20261214_02">
 
   <!-- Google AdSense Oficial Ambystoma Technologies -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5786595894984320" crossorigin="anonymous"></script>
@@ -73,7 +73,7 @@
         </div>
         <div class="brand-text">
           <h1 data-i18n="brandTitle">PDF Tools <span>Ambystoma Studio</span></h1>
-          <p data-i18n="brandDesc">Merge, Cut and Create PDF with Images</p>
+          <p data-i18n="brandDesc">Merge, Cut, Create &amp; Edit PDF Studio</p>
         </div>
       </a>
 
@@ -145,9 +145,13 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>
           <span data-i18n="tabCut">Cut / Split PDF</span>
         </button>
-        <button class="tab-button tab-button-full" id="tab-btn-img2pdf" data-target="tab-img2pdf" role="tab" aria-selected="false">
+        <button class="tab-button" id="tab-btn-img2pdf" data-target="tab-img2pdf" role="tab" aria-selected="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
           <span data-i18n="tabImg2Pdf">Create PDF with Images</span>
+        </button>
+        <button class="tab-button tab-button-studio" id="tab-btn-studio" data-target="tab-studio" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          <span data-i18n="tabStudio">PDF Editor &amp; Tools</span>
         </button>
       </nav>
 
@@ -451,6 +455,130 @@
                 <span data-i18n="btnDoImg2Pdf">Download PDF with Images</span>
               </button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- TAB 4: EDITOR PDF Y SUITE DE HERRAMIENTAS      -->
+      <!-- ============================================== -->
+      <section class="tab-panel" id="tab-studio" role="tabpanel">
+        <div class="panel-card studio-panel-card" id="studio-panel-card">
+          <input type="file" id="studio-quick-file-input" accept=".pdf,application/pdf" class="file-input-hidden">
+
+          <!-- Barra Superior del Estudio -->
+          <div class="studio-topbar">
+            <div class="studio-topbar-left">
+              <div class="studio-badge-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                <span data-i18n="studioBadge">PDF Studio · 100% Local</span>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm studio-action-btn" id="btn-studio-open-file">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                <span data-i18n="studioOpenPdf">Open PDF</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm studio-action-btn" id="btn-studio-all-tools">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span data-i18n="studioAllTools">All Tools</span>
+              </button>
+            </div>
+            <div class="studio-topbar-right">
+              <button type="button" class="btn btn-secondary btn-sm studio-action-btn" id="btn-studio-toggle-strip" aria-expanded="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                <span data-i18n="studioHideTools">Hide Quick Tools</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm studio-action-btn" id="btn-studio-fullscreen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                <span data-i18n="studioExpand">Expand</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Acceso Directo a Todas las Herramientas Avanzadas -->
+          <div class="studio-tools-strip" id="studio-tools-strip" role="toolbar" aria-label="Advanced PDF tools">
+            <button type="button" class="studio-tool-chip" data-studio-tool="edit" data-i18n-title="studioToolEditTip" title="Edit text &amp; images, add text, watermarks, headers, footers, backgrounds, links and Bates numbering">
+              <span class="studio-chip-dot" style="background:#ec4899;"></span>
+              <span data-i18n="studioToolEdit">Edit PDF</span>
+            </button>
+            <button type="button" class="studio-tool-chip" data-studio-tool="comment" data-i18n-title="studioToolCommentTip" title="Highlight, sticky notes, underline, strikethrough, freehand drawing and shapes">
+              <span class="studio-chip-dot" style="background:#f59e0b;"></span>
+              <span data-i18n="studioToolComment">Annotate &amp; Comment</span>
+            </button>
+            <button type="button" class="studio-tool-chip" data-studio-tool="fill_sign" data-i18n-title="studioToolFillSignTip" title="Fill text, checkmarks, dates, draw or scan signatures and initials">
+              <span class="studio-chip-dot" style="background:#8b5cf6;"></span>
+              <span data-i18n="studioToolFillSign">Fill &amp; Sign</span>
+            </button>
+            <button type="button" class="studio-tool-chip" data-studio-tool="form" data-i18n-title="studioToolFormTip" title="Detect, fill, design interactive PDF forms, flatten or import/export data">
+              <span class="studio-chip-dot" style="background:#a855f7;"></span>
+              <span data-i18n="studioToolForm">Forms</span>
+            </button>
+            <button type="button" class="studio-tool-chip" data-studio-tool="stamp" data-i18n-title="studioToolStampTip" title="Place approved, confidential, draft, sign-here or custom stamps">
+              <span class="studio-chip-dot" style="background:#c084fc;"></span>
+              <span data-i18n="studioToolStamp">Stamps</span>
+            </button>
+            <button type="button" class="studio-tool-chip" data-studio-tool="organize" data-i18n-title="studioToolOrganizeTip" title="Visual page grid: reorder, rotate, insert, replace, crop, page boxes and labels">
+              <span class="studio-chip-dot" style="background:#10b981;"></span>
+              <span data-i18n="studioToolOrganize">Organize &amp; Crop</span>
+            </button>
+            <button type="button" class="studio-tool-chip" data-studio-tool="protect" data-i18n-title="studioToolProtectTip" title="Encrypt with AES-256 password, manage permissions or remove hidden metadata">
+              <span class="studio-chip-dot" style="background:#3b82f6;"></span>
+              <span data-i18n="studioToolProtect">Protect &amp; Password</span>
+            </button>
+            <button type="button" class="studio-tool-chip" data-studio-tool="redact" data-i18n-title="studioToolRedactTip" title="Permanently redact sensitive text, areas or pages and sanitize document">
+              <span class="studio-chip-dot" style="background:#ef4444;"></span>
+              <span data-i18n="studioToolRedact">Redact &amp; Sanitize</span>
+            </button>
+            <button type="button" class="studio-tool-chip" data-studio-tool="compress" data-i18n-title="studioToolCompressTip" title="Reduce PDF file size and run advanced compression">
+              <span class="studio-chip-dot" style="background:#f97316;"></span>
+              <span data-i18n="studioToolCompress">Compress PDF</span>
+            </button>
+            <button type="button" class="studio-tool-chip" data-studio-tool="export" data-i18n-title="studioToolExportTip" title="Export PDF to Word (.docx), PowerPoint (.pptx), PNG images, HTML, RTF or plain text">
+              <span class="studio-chip-dot" style="background:#06b6d4;"></span>
+              <span data-i18n="studioToolExport">Export PDF</span>
+            </button>
+            <button type="button" class="studio-tool-chip" data-studio-tool="compare" data-i18n-title="studioToolCompareTip" title="Compare two PDF documents side by side to detect text and visual changes">
+              <span class="studio-chip-dot" style="background:#ec4899;"></span>
+              <span data-i18n="studioToolCompare">Compare PDFs</span>
+            </button>
+            <button type="button" class="studio-tool-chip" data-studio-tool="measure" data-i18n-title="studioToolMeasureTip" title="Measure distance, perimeter and area with custom drawing scale">
+              <span class="studio-chip-dot" style="background:#f43f5e;"></span>
+              <span data-i18n="studioToolMeasure">Measure</span>
+            </button>
+            <button type="button" class="studio-tool-chip" data-studio-tool="certificate" data-i18n-title="studioToolCertTip" title="Digitally sign, certify and validate PDF certificates">
+              <span class="studio-chip-dot" style="background:#14b8a6;"></span>
+              <span data-i18n="studioToolCert">Certificates</span>
+            </button>
+            <button type="button" class="studio-tool-chip" data-studio-tool="accessibility" data-i18n-title="studioToolA11yTip" title="Accessibility checker, auto-tagging, alt text and tags panel">
+              <span class="studio-chip-dot" style="background:#818cf8;"></span>
+              <span data-i18n="studioToolA11y">Accessibility</span>
+            </button>
+            <button type="button" class="studio-tool-chip" data-studio-tool="standards" data-i18n-title="studioToolStandardsTip" title="Save document as archival PDF/A standard">
+              <span class="studio-chip-dot" style="background:#ef4444;"></span>
+              <span data-i18n="studioToolStandards">PDF/A Standards</span>
+            </button>
+            <button type="button" class="studio-tool-chip" data-studio-tool="create" data-i18n-title="studioToolCreateTip" title="Create blank PDF or generate PDF from files, images or clipboard">
+              <span class="studio-chip-dot" style="background:#22c55e;"></span>
+              <span data-i18n="studioToolCreate">Create PDF</span>
+            </button>
+            <button type="button" class="studio-tool-chip" data-studio-tool="actions" data-i18n-title="studioToolActionsTip" title="Run guided batch workflows like Prepare for Distribution or Optimize Scans">
+              <span class="studio-chip-dot" style="background:#6366f1;"></span>
+              <span data-i18n="studioToolActions">Guided Actions</span>
+            </button>
+          </div>
+
+          <!-- Contenedor del Motor WebAssembly PDF Studio -->
+          <div class="studio-frame-shell" id="studio-frame-shell">
+            <div class="studio-loading-overlay" id="studio-loading-overlay">
+              <div class="spinner-ring"></div>
+              <h4 data-i18n="studioLoadingTitle">Starting PDF Studio Engine...</h4>
+              <p id="studio-loading-desc" data-i18n="studioLoadingDesc">Loading 100% local WebAssembly workspace. Your files never leave your device.</p>
+            </div>
+            <iframe
+              id="pdf-studio-frame"
+              class="studio-iframe"
+              title="PDF Tools Ambystoma Studio Editor"
+              allow="fullscreen; clipboard-read; clipboard-write"
+              allowfullscreen></iframe>
           </div>
         </div>
       </section>
@@ -847,8 +975,8 @@
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <!-- Scripts de la Aplicación -->
-  <script src="js/i18n.js?v=20261214_01"></script>
+  <script src="js/i18n.js?v=20261214_02"></script>
   <script src="js/pdf-service.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=20261214_02"></script>
 </body>
 </html>

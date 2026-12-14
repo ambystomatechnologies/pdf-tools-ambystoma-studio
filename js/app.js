@@ -139,6 +139,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   // CONTROL DE PESTAÑAS (TABS)
   // =========================================================================
+  const mainLayoutEl = document.querySelector('.main-layout');
+
   tabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const targetId = btn.dataset.target;
@@ -153,6 +155,17 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.classList.add('active');
       btn.setAttribute('aria-selected', 'true');
       document.getElementById(targetId).classList.add('active');
+
+      const isStudio = targetId === 'tab-studio';
+      if (mainLayoutEl) {
+        mainLayoutEl.classList.toggle('studio-wide', isStudio);
+      }
+      if (!isStudio && document.body.classList.contains('studio-fullscreen')) {
+        setStudioFullscreen(false);
+      }
+      if (isStudio) {
+        ensureStudioLoaded();
+      }
     });
   });
 
@@ -1625,6 +1638,161 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // =========================================================================
+  // TAB 4: EDITOR PDF Y SUITE DE HERRAMIENTAS (PDF STUDIO WASM)
+  // =========================================================================
+  const studioFrame = document.getElementById('pdf-studio-frame');
+  const studioLoadingOverlay = document.getElementById('studio-loading-overlay');
+  const studioLoadingDesc = document.getElementById('studio-loading-desc');
+  const studioQuickFileInput = document.getElementById('studio-quick-file-input');
+  const btnStudioOpenFile = document.getElementById('btn-studio-open-file');
+  const btnStudioAllTools = document.getElementById('btn-studio-all-tools');
+  const btnStudioToggleStrip = document.getElementById('btn-studio-toggle-strip');
+  const btnStudioFullscreen = document.getElementById('btn-studio-fullscreen');
+  const studioToolsStrip = document.getElementById('studio-tools-strip');
+  const studioToolChips = document.querySelectorAll('.studio-tool-chip');
+
+  const studioState = {
+    loaded: false,
+    ready: false,
+    pendingMessages: [],
+    activeTool: null,
+    stripCollapsed: false,
+    fullscreen: false
+  };
+
+  function postToStudio(msg, transfer = []) {
+    if (!studioFrame) return;
+    if (!studioState.ready || !studioFrame.contentWindow) {
+      studioState.pendingMessages.push({ msg, transfer });
+      ensureStudioLoaded();
+      return;
+    }
+    try {
+      studioFrame.contentWindow.postMessage(msg, window.location.origin, transfer);
+    } catch (err) {
+      console.error('Studio bridge error:', err);
+    }
+  }
+
+  function ensureStudioLoaded(initialTool = null) {
+    if (!studioFrame || studioState.loaded) return;
+    studioState.loaded = true;
+    const lang = window.currentLang || 'es';
+    const params = new URLSearchParams({ lang });
+    if (initialTool) params.set('tool', initialTool);
+    studioFrame.addEventListener('load', () => {
+      if (studioLoadingOverlay) studioLoadingOverlay.classList.add('hidden');
+    }, { once: true });
+    studioFrame.src = `modules/pdf-studio/index.html?${params.toString()}`;
+  }
+
+  function updateStudioToggleLabels() {
+    if (btnStudioToggleStrip) {
+      const span = btnStudioToggleStrip.querySelector('span');
+      const key = studioState.stripCollapsed ? 'studioShowTools' : 'studioHideTools';
+      if (span) {
+        span.setAttribute('data-i18n', key);
+        span.textContent = window.t(key);
+      }
+      btnStudioToggleStrip.setAttribute('aria-expanded', String(!studioState.stripCollapsed));
+      const svg = btnStudioToggleStrip.querySelector('svg');
+      if (svg) svg.style.transform = studioState.stripCollapsed ? 'rotate(180deg)' : '';
+    }
+    if (btnStudioFullscreen) {
+      const span = btnStudioFullscreen.querySelector('span');
+      const key = studioState.fullscreen ? 'studioCollapse' : 'studioExpand';
+      if (span) {
+        span.setAttribute('data-i18n', key);
+        span.textContent = window.t(key);
+      }
+    }
+  }
+
+  function setStudioFullscreen(enabled) {
+    studioState.fullscreen = Boolean(enabled);
+    document.body.classList.toggle('studio-fullscreen', studioState.fullscreen);
+    updateStudioToggleLabels();
+  }
+
+  if (btnStudioOpenFile && studioQuickFileInput) {
+    btnStudioOpenFile.addEventListener('click', () => studioQuickFileInput.click());
+    studioQuickFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      studioQuickFileInput.value = '';
+      if (!file) return;
+      try {
+        const buffer = await file.arrayBuffer();
+        postToStudio({ type: 'studio:open', name: file.name, bytes: buffer }, [buffer]);
+      } catch (err) {
+        showToast(window.t('toast_file_read_error', { msg: err.message }), 'error');
+      }
+    });
+  }
+
+  if (btnStudioAllTools) {
+    btnStudioAllTools.addEventListener('click', () => {
+      studioState.activeTool = 'all';
+      studioToolChips.forEach(c => c.classList.remove('active'));
+      postToStudio({ type: 'studio:tool', tool: 'all' });
+    });
+  }
+
+  if (btnStudioToggleStrip && studioToolsStrip) {
+    btnStudioToggleStrip.addEventListener('click', () => {
+      studioState.stripCollapsed = !studioState.stripCollapsed;
+      studioToolsStrip.classList.toggle('collapsed', studioState.stripCollapsed);
+      updateStudioToggleLabels();
+    });
+  }
+
+  if (btnStudioFullscreen) {
+    btnStudioFullscreen.addEventListener('click', () => {
+      setStudioFullscreen(!studioState.fullscreen);
+    });
+  }
+
+  studioToolChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const toolId = chip.getAttribute('data-studio-tool');
+      if (!toolId) return;
+      studioState.activeTool = toolId;
+      studioToolChips.forEach(c => c.classList.toggle('active', c === chip));
+      if (!studioState.loaded) {
+        ensureStudioLoaded(toolId);
+      } else {
+        postToStudio({ type: 'studio:tool', tool: toolId });
+      }
+    });
+  });
+
+  window.addEventListener('message', (event) => {
+    if (event.origin !== window.location.origin) return;
+    if (!studioFrame || event.source !== studioFrame.contentWindow) return;
+    const data = event.data;
+    if (!data || typeof data.type !== 'string') return;
+
+    if (data.type === 'studio:ready') {
+      studioState.ready = true;
+      if (studioLoadingOverlay) studioLoadingOverlay.classList.add('hidden');
+      // Sync current language and flush queued tool/file commands
+      postToStudio({ type: 'studio:lang', lang: window.currentLang || 'es' });
+      const queued = studioState.pendingMessages.splice(0);
+      queued.forEach(({ msg, transfer }) => postToStudio(msg, transfer));
+    } else if (data.type === 'studio:failed') {
+      if (studioLoadingDesc) {
+        studioLoadingDesc.textContent = data.error || window.t('studioLoadError');
+      }
+      showToast(window.t('studioLoadError'), 'error', 5000);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && studioState.fullscreen) {
+      setStudioFullscreen(false);
+    }
+  });
+
   // Re-renderizado reactivo ante cambio de idioma
   window.addEventListener('languageChanged', () => {
     if (typeof renderMergeList === 'function' && state.mergeFiles && state.mergeFiles.length > 0) {
@@ -1641,6 +1809,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (state.img2pdfItems && state.img2pdfItems.length > 0 && typeof renderImagesGrid === 'function') {
       renderImagesGrid();
+    }
+    updateStudioToggleLabels();
+    if (studioState.ready) {
+      postToStudio({ type: 'studio:lang', lang: window.currentLang || 'es' });
     }
   });
 });
